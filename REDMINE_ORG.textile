@@ -1,0 +1,55 @@
+h1. Redmine Import Issues
+
+Import issues and optional time entries into a Redmine project from XLS, XLSX
+or ODS spreadsheets. The plugin supports reusable mapping templates, validation
+before import, updating issues by custom-field keys, issue relations and a
+detailed result log.
+
+h2. Compatibility
+
+* Redmine 5.0.x and 5.1.x
+* Redmine 6.0.x and 6.1.x
+* Ruby 3.1 to 3.3
+
+h2. Installation
+
+From your Redmine installation directory:
+
+<pre>
+cd plugins
+git clone https://github.com/redmineservices/redmine_import_issues.git
+cd ..
+bundle install
+bundle exec rake redmine:plugins:migrate NAME=redmine_import_issues RAILS_ENV=production
+</pre>
+
+Restart Redmine. Open each project, enable *Import issues* under
+*Settings → Modules*, and grant the *Import issues* permission to the desired
+roles under *Administration → Roles and permissions*.
+
+h2. Upgrade
+
+Back up the database and uploaded files, replace the plugin files, and run:
+
+<pre>
+bundle install
+bundle exec rake redmine:plugins:migrate NAME=redmine_import_issues RAILS_ENV=production
+</pre>
+
+Restart Redmine after the migration.
+
+h2. Uninstallation
+
+Back up the database, then run:
+
+<pre>
+bundle exec rake redmine:plugins:migrate NAME=redmine_import_issues VERSION=0 RAILS_ENV=production
+</pre>
+
+Remove @plugins/redmine_import_issues@ and restart Redmine.
+
+h2. Source and support
+
+Source code: https://github.com/redmineservices/redmine_import_issues
+
+Security reports: info@redmineservices.com

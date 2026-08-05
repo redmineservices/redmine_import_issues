@@ -1,0 +1,32 @@
+<% content_for :header_tags do %>
+    <%= stylesheet_link_tag :import_issues, :plugin => 'redmine_import_issues'  %>
+<% end %>
+
+<div class="contextual">
+  <%=link_to l(:button_back), overview_project_import_issue_path(@project,@import), :class => 'icon icon-back'%>
+</div>
+
+<h2><%=l(:label_import_issues_in_progress)%></h2>
+
+<%= render :partial => 'running'%>
+
+<% content_for :sidebar do %>
+	<h3><%=l(:label_import_legend)%></h3>
+	<ul class="import-legend">
+		<li>
+			<%= no_import_field_span(l(:label_no_import_field)) %>
+		</li>
+		<li>
+			<%= content_tag('span',l(:label_import_from_file), :class => 'import-file') %>
+		</li>
+		<li>
+			<%= content_tag('span',l(:label_import_from_redmine), :class => 'import-redmine') %>
+		</li>
+	</ul>
+	<h3><%=l(:label_columns_file_complete)%></h3>
+	<ul>
+		<%@import.headers.each do |header|%>
+			<li><%=header.first%></li>
+		<% end %>
+	</ul>
+<% end %>

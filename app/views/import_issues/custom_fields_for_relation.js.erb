@@ -1,0 +1,6 @@
+$('#custom_fields_container').html(
+    '<%= escape_javascript(
+        render partial: "custom_fields_select",
+        locals: { custom_fields: @custom_fields }
+      ) %>'
+);

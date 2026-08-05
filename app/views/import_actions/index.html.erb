@@ -1,0 +1,61 @@
+<h2>Import actions of last 7 days</h2>
+
+<table class="issue list">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Project</th>
+      <th>USER</th>
+      <th>STATUS</th>
+      <th>PROGRESS</th>
+      <th>LOG SIZE</th>
+      <th>CREATED</th>
+      <th>UPDATED</th>
+      <th>TIME TO DONE (minutes)</th>
+    </tr>
+    <tbody>
+      <% @imports.each do |i| %>
+        <tr>
+          <td><%=link_to i.id, overview_project_import_issue_path(i.project, i)%></td>
+          <td><%=link_to_project(i.project)%></td>
+          <td><%=i.user%></td>
+          <td class="<%=i.status%>"><%=i.status%></td>
+          <td><%=i.progress%></td>
+          <td><%= link_to i.log.size, log_project_import_issue_path(i.project, i)%></td>
+          <td><%=format_time(i.created_at)%></td>
+          <td><%=format_time(i.updated_at)%></td>
+          <td><%=(((i.updated_at - i.created_at).to_i / 60) if i.status == 'done') rescue 'N/A'%></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </thead>
+
+</table>
+
+<style>
+
+  .done {
+    background-color: green;
+    color: white;
+  }
+
+  .validated {
+    background-color: orange;
+    color: white;
+  }
+
+  .in_progress {
+    background-color: yellow;
+  }
+
+  .waiting {
+    background-color: yellow;
+  }
+
+
+  .failed {
+    background-color: red;
+    color: white;
+  }
+
+</style>

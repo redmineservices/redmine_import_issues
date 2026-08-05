@@ -1,0 +1,8 @@
+<% if custom_fields.empty? %>
+  No common values found!
+<% else %>
+<%= select_tag 'relation_value',
+               options_from_collection_for_select(custom_fields, 'id', 'name', @import.relation_value),
+               include_blank: true,
+               id: 'relation_value' %>
+<% end %>

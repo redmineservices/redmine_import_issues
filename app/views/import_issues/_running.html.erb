@@ -1,0 +1,51 @@
+<div id="progressbar" class="progress">
+  <div class="progress-label"><%=l(:import_issues_waiting_queue)%></div>
+</div>
+
+
+<%= javascript_tag do %>
+  $(function() {
+    $( "#progressbar" ).progressbar({
+      value: false
+    });
+  });
+
+
+
+  var checkStatus = setInterval(function(){
+      var import_id = <%=@import.id%>;
+      var progressbar = $("#progressbar");
+      var progressbarValue = progressbar.find( ".ui-progressbar-value" );
+      var progressLabel = $(".progress-label");
+      progressbarValue.css({
+        "background": '#AECCD7'
+      });
+
+      $.ajax({
+        url: '<%= check_process_project_import_issue_path(@project, @import, format: :js) %>',
+        dataType: 'json',
+        success: function(data) {
+          if(data.status != 'not_started') {
+
+            //console.log(data);
+
+
+            progressbar.progressbar( "option", {
+              value: data.progress
+            });
+
+            progressLabel.text(  data.progress + "%" );
+
+            if (data.status == 'done' || data.status == 'validated' || data.status == 'failed') {
+              window.location.replace('<%= log_project_import_issue_path(@project, @import) %>');
+            }
+          }
+        },
+        error: function(xhr,textStatus,err) {
+        //called when there is an error
+          alert('Error importing issues');
+          window.location.replace('<%= project_import_issues_path(@project) %>');
+        }
+      });
+  }, 2000);
+<% end %>

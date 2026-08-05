@@ -1,0 +1,34 @@
+<% content_for :header_tags do %>
+    <%= stylesheet_link_tag :import_issues, :plugin => 'redmine_import_issues'  %>
+<% end %>
+
+<div class="contextual">
+  <%=link_to l(:button_back), overview_project_import_issue_path(@project, @import), :class => 'icon icon-cancel'%>
+</div>
+
+<h2><%=l(:label_import_results)%></h2>
+
+
+
+<table class="issue list">
+  <tr>
+    <th style="color:green">OK</th>
+    <th style="color:red">KO</th>
+    <th style="color:orange">SKIPPED</th>
+    <% if @import.relation %>
+      <th style="color:dimgrey; width: 30%">RELATION WITH <%="#{@import.relation_tracker_name} - #{@import.relation_value_name}" %></th>
+    <% end %>
+  </tr>
+  <tr>
+    <td><%=link_to @import.num_ok, log_project_import_issue_path(@project, @import.id, f: :valid)%></td>
+    <td><%=link_to @import.num_ko, log_project_import_issue_path(@project, @import.id, f: :not_valid)%></td>
+    <td><%=link_to @import.num_skipped, log_project_import_issue_path(@project, @import.id, f: :skipped)%></td>
+    <% if @import.relation %>
+      <td><%=@import.num_relations_found %> / <%= @import.num_ok%></td>
+    <% end %>
+  </tr>
+</table>
+
+<% if @filter %>
+  <%= render :partial => "log", :locals => { :log => @import.log_by_status(@filter) } %>
+<% end %>

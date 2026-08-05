@@ -1,0 +1,7 @@
+/.bundle/
+/.idea/
+/.vscode/
+*.gem
+*.log
+*.swp
+.DS_Store

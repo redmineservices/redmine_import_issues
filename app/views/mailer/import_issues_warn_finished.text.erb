@@ -1,0 +1,6 @@
+<% if @p.status == 'failed' %>
+  <%= l(:label_import_finished_with_errores, value: @p.id) %>
+<% else %>
+  <%= l(:label_import_finished_ok, value: @p.id) %>
+<% end %>
+<%= link_to l(:label_import_view_log), log_project_import_issue_url(@p.project, @p) %>
