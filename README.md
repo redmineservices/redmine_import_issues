@@ -73,3 +73,8 @@ Copyright © 2013-2026 Redmine Services.
 
 This project is licensed under the GNU General Public License v3.0 or later.
 See [LICENSE](LICENSE).
+
+
+## Redmine Services
+
+[View the screenshot and usage example](https://www.redmineservices.com/en/plugins/import-issues.html). For help with preparing an import and validating field mappings, [contact Redmine Services](https://www.redmineservices.com/en/plugins/import-issues.html#contact).
